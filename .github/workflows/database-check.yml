@@ -55,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          docker run --rm --network host -v "$GITHUB_WORKSPACE:/workspace:ro" -w /workspace mysql:8.0 \
+          docker run --rm -i --network host -v "$GITHUB_WORKSPACE:/workspace:ro" -w /workspace mysql:8.0 \
             mysql --protocol=TCP -h 127.0.0.1 -P 3306 -uroot -proot < database.sql
 
           tables=$(docker run --rm --network host mysql:8.0 \
