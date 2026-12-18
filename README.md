@@ -7,7 +7,7 @@ TitikTemu adalah aplikasi untuk melaporkan barang hilang dan barang temuan di Po
 
 ## Live Preview
 
-[Buka Live Preview TitikTemu](https://github.io).
+[Buka Live Preview TitikTemu](https://nafisahusna.github.io/TitikTemu-frontend/).
 
 > Link ini hanya untuk preview frontend. Database MySQL tetap berjalan di server lokal.
 
