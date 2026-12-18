@@ -37,18 +37,18 @@ jobs:
           set -euo pipefail
 
           assets=(
-            airpods.jpg
-            botol_biru.jpg
-            buku.jpg
-            dompet_coklat.jpg
-            jam.jpg
-            kartu.jpg
-            kunci.jpg
-            laptop.jpg
-            logo-icon.png
-            logo.png
-            payung.jpg
-            tas.jpg
+            assets/images/airpods.jpg
+            assets/images/botol_biru.jpg
+            assets/images/buku.jpg
+            assets/images/dompet_coklat.jpg
+            assets/images/jam.jpg
+            assets/images/kartu.jpg
+            assets/images/kunci.jpg
+            assets/images/laptop.jpg
+            assets/images/logo-icon.png
+            assets/images/logo.png
+            assets/images/payung.jpg
+            assets/images/tas.jpg
           )
 
           for asset in "${assets[@]}"; do

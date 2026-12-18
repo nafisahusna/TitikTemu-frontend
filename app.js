@@ -78,17 +78,23 @@ function fotoBarang(namaFile, deskripsi, cadangan) {
 }
 
 const IMG = {
-  ransel: '<img src="tas.jpg" alt="Tas hitam" class="item-photo">',
-  kartu: '<img src="kartu.jpg" alt="Kartu mahasiswa" class="item-photo">',
-  botol: '<img src="botol_biru.jpg" alt="Botol minum biru" class="item-photo">',
-  earbuds: '<img src="airpods.jpg" alt="Earbuds" class="item-photo">',
-  buku: '<img src="buku.jpg" alt="Buku" class="item-photo">',
-  payung: '<img src="payung.jpg" alt="Payung" class="item-photo">',
-  kunci: '<img src="kunci.jpg" alt="Kunci" class="item-photo">',
+  ransel:
+    '<img src="assets/images/tas.jpg" alt="Tas hitam" class="item-photo">',
+  kartu:
+    '<img src="assets/images/kartu.jpg" alt="Kartu mahasiswa" class="item-photo">',
+  botol:
+    '<img src="assets/images/botol_biru.jpg" alt="Botol minum biru" class="item-photo">',
+  earbuds:
+    '<img src="assets/images/airpods.jpg" alt="Earbuds" class="item-photo">',
+  buku: '<img src="assets/images/buku.jpg" alt="Buku" class="item-photo">',
+  payung:
+    '<img src="assets/images/payung.jpg" alt="Payung" class="item-photo">',
+  kunci: '<img src="assets/images/kunci.jpg" alt="Kunci" class="item-photo">',
   dompet:
-    '<img src="dompet_coklat.jpg" alt="Dompet cokelat" class="item-photo">',
-  jam: '<img src="jam.jpg" alt="Jam tangan" class="item-photo">',
-  laptop: '<img src="laptop.jpg" alt="Laptop" class="item-photo">',
+    '<img src="assets/images/dompet_coklat.jpg" alt="Dompet cokelat" class="item-photo">',
+  jam: '<img src="assets/images/jam.jpg" alt="Jam tangan" class="item-photo">',
+  laptop:
+    '<img src="assets/images/laptop.jpg" alt="Laptop" class="item-photo">',
 };
 
 SVG_IMG.box = S(
@@ -105,7 +111,7 @@ const CATIMG = {
 };
 const pic = (i) =>
   i.foto
-    ? `<img class="item-photo" src="${i.foto}" alt="${esc(i.nama)}">`
+    ? `<img class="item-photo" src="${esc(i.foto.includes("/") ? i.foto : `assets/images/${i.foto}`)}" alt="${esc(i.nama)}">`
     : SVG_IMG[CATIMG[i.kat]] || SVG_IMG.box;
 /* ---- Data & penyimpanan ---- */
 const API = "api/index.php";
