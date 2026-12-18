@@ -1,0 +1,59 @@
+name: Pemeriksaan kelengkapan frontend
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  frontend-files:
+    name: Periksa file frontend dan aset
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Periksa file frontend utama
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for file in index.html app.js style.css; do
+            if [[ ! -s "$file" ]]; then
+              echo "File frontend tidak ada atau kosong: $file"
+              exit 1
+            fi
+          done
+
+          grep -q 'app.js' index.html
+          grep -q 'style.css' index.html
+
+      - name: Periksa aset gambar frontend
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          assets=(
+            airpods.jpg
+            botol_biru.jpg
+            buku.jpg
+            dompet_coklat.jpg
+            jam.jpg
+            kartu.jpg
+            kunci.jpg
+            laptop.jpg
+            logo-icon.png
+            logo.png
+            payung.jpg
+            tas.jpg
+          )
+
+          for asset in "${assets[@]}"; do
+            if [[ ! -s "$asset" ]]; then
+              echo "Aset gambar tidak ada atau kosong: $asset"
+              exit 1
+            fi
+          done
