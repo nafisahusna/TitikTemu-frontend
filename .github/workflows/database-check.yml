@@ -1,0 +1,69 @@
+name: Validasi database dan konfigurasi
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  database-validation:
+    name: Validasi skema SQL dan konfigurasi
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validasi struktur konfigurasi proyek
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for file in database.sql api/config.php api/install.php api/index.php; do
+            if [[ ! -s "$file" ]]; then
+              echo "File konfigurasi/database tidak ada atau kosong: $file"
+              exit 1
+            fi
+          done
+
+          for key in DB_HOST DB_NAME DB_USER DB_PASS; do
+            if ! grep -Eq "(^|[,[:space:]])${key}[[:space:]]*=" api/config.php; then
+              echo "Konstanta konfigurasi tidak ditemukan: $key"
+              exit 1
+            fi
+          done
+
+          grep -q 'function db' api/config.php
+          grep -q 'session_start' api/config.php
+
+      - name: Import dan validasi skema database.sql
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          docker run --rm --network host -v "$GITHUB_WORKSPACE:/workspace:ro" -w /workspace mysql:8.0 \
+            mysql --protocol=TCP -h 127.0.0.1 -P 3306 -uroot -proot < database.sql
+
+          tables=$(docker run --rm --network host mysql:8.0 \
+            mysql --protocol=TCP -h 127.0.0.1 -P 3306 -uroot -proot -Nse 'SHOW TABLES FROM titiktemu')
+
+          for table in users kategori laporan klaim; do
+            if ! grep -Fxq "$table" <<< "$tables"; then
+              echo "Tabel database tidak ditemukan: $table"
+              exit 1
+            fi
+          done
